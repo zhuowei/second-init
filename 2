@@ -1,0 +1,4 @@
+#!/mnt/2/busybox sh
+echo "im in"
+echo "im in" >/dev/ttyAMA0
+exec /mnt/2/busybox sh >/dev/ttyAMA0 2>/dev/ttyAMA0 </dev/ttyAMA0
