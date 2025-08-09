@@ -1,0 +1,9 @@
+#!/mnt/2/busybox sh
+echo "im in"
+echo "im in" >/dev/ttyAMA0
+#exec /mnt/2/busybox sh >/dev/ttyAMA0 2>/dev/ttyAMA0 </dev/ttyAMA0
+# at this point, all partitions except data is still mounted
+# we skip stage 1 init and continue booting
+dmctl delete userdata
+rm -r /dev/__properties__
+exec runcon "u:r:kernel:s0" /system/bin/init selinux_setup
