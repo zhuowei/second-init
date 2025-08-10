@@ -1,0 +1,12 @@
+#!/mnt/2/busybox sh
+if /mnt/2/busybox mount -o rw -t ext4 /dev/block/by-name/metadata /metadata; then
+	echo 50 > /sys/class/leds/red/brightness
+fi
+/mnt/2/busybox mount >/metadata/watchdog/cheese
+echo 50 > /sys/class/leds/blue/brightness
+/system/bin/bootstrap/linker64 /system/bin/dmctl delete userdata
+/system/bin/bootstrap/linker64 /system/bin/dmctl delete vision
+/mnt/2/busybox rm -r /dev/__properties__
+/system/bin/bootstrap/linker64 /system/bin/toybox dmesg -w >>/metadata/watchdog/cheese &
+exec /system/bin/bootstrap/linker64 /system/bin/toybox runcon "u:r:kernel:s0" /system/bin/init selinux_setup
+
